@@ -1,4 +1,4 @@
-name: Simple CI/CD Pipeline
+name: Simple CI Pipeline
 
 on:
   push:
@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Display Success Message
-      run: echo "Website pipeline is working successfully!"
+      - name: Success Message
+        run: echo "CI/CD Pipeline is working!"
