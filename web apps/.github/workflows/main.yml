@@ -1,17 +1,27 @@
-name: Simple CI/CD Pipeline
+name: CI CD Pipeline
 
 on:
   push:
-    branches:
-      - main
+    branches: [ "main" ]
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Display Success Message
-      run: echo "Website pipeline is working successfully!"
+      - name: Run basic test
+        run: |
+          echo "Testing started..."
+          test -f index.html
+          echo "Test passed!"
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy message
+        run: echo "Deployment successful 🚀"
